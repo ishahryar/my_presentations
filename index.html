@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctori Qatar - Investment Presentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Liquid-Glass Aesthetic: Orange, White, Grey Palette */
+            --orange-vibrant: #FF6600;
+            --orange-soft: #FF9955;
+            --white-pure: #FFFFFF;
+            --white-glass: rgba(255, 255, 255, 0.65);
+            --grey-text-dark: #333333;
+            --grey-text-light: #777777;
+            --grey-border: rgba(255, 255, 255, 0.4);
+            --grey-bg: #F0F2F5;
+
+            --bg-dark: var(--grey-bg);
+            --card-bg: var(--white-glass);
+            --card-border: var(--grey-border);
+            --text-main: var(--grey-text-dark);
+            --text-muted: var(--grey-text-light);
+            --accent-cyan: var(--orange-vibrant);
+            --accent-blue: var(--orange-soft);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--grey-bg);
+            color: var(--text-main);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* --- Liquid Background Effect --- */
+        .liquid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            animation: float 20s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .blob-1 {
+            width: 600px;
+            height: 600px;
+            background: var(--orange-soft);
+            top: -100px;
+            left: -150px;
+            animation-delay: 0s;
+        }
+
+        .blob-2 {
+            width: 500px;
+            height: 500px;
+            background: var(--white-pure);
+            bottom: -50px;
+            right: -100px;
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            width: 400px;
+            height: 400px;
+            background: var(--orange-vibrant);
+            bottom: 20%;
+            left: 20%;
+            opacity: 0.3;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(100px, 50px) scale(1.1); }
+            100% { transform: translate(-50px, 100px) scale(0.9); }
+        }
+
+        /* Navigation */
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 48px;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--grey-border);
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--orange-vibrant);
+        }
+
+        .logo-icon {
+            color: var(--orange-vibrant);
+            font-size: 28px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 16px;
+        }
+
+        .btn {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            color: var(--grey-text-dark);
+            padding: 10px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .btn:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .btn.active {
+            background: var(--orange-vibrant);
+            border-color: var(--orange-vibrant);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 102, 0, 0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Slides Container */
+        .slides-wrapper {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 32px 48px;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.95);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+
+        /* Header Section of Slide */
+        .slide-header {
+            background: var(--white-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 24px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+            animation: slideDown 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        .header-left .subtitle {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .header-left .title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--grey-text-dark);
+        }
+
+        .header-right {
+            text-align: right;
+        }
+
+        .header-right .budget-label {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .budget-amount {
+            background: var(--orange-vibrant);
+            padding: 10px 24px;
+            border-radius: 12px;
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(255, 102, 0, 0.2);
+        }
+
+        /* Grid Layout for Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding-bottom: 24px;
+        }
+        
+        .phase1-grid { grid-template-columns: repeat(5, 1fr); }
+        .phase2-grid, .phase3-grid { grid-template-columns: repeat(4, 1fr); }
+
+        /* Card Styling */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.03);
+        }
+
+        .slide.active .card {
+            animation: fadeUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .card:hover {
+            transform: translateY(-5px) !important;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+        /* Top Color Accents */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+        }
+
+        /* Unifying accent colors to the liquid glass palette */
+        .color-red::before, .color-indigo::before, .color-orange::before { background: var(--orange-vibrant); }
+        .color-blue::before, .color-purple::before, .color-darkblue::before { background: var(--orange-soft); }
+        .color-teal::before, .color-green::before, .color-pink::before, .color-yellow::before { background: rgba(255, 102, 0, 0.6); }
+
+        .card-header {
+            margin-bottom: 20px;
+        }
+
+        .item-number {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.3;
+            color: var(--grey-text-dark);
+        }
+
+        .card-amount {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: var(--orange-vibrant);
+        }
+
+        .card-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.5;
+            flex-grow: 1;
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+
+        .card-footer {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding-top: 16px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+        }
+        
+        .card-footer strong {
+            color: var(--grey-text-dark);
+            margin-left: 4px;
+            font-weight: 700;
+        }
+
+        /* Footer Summary */
+        .summary-bar {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 16px;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.8s forwards;
+            margin-top: auto;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        }
+
+        .summary-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .badge {
+            background: rgba(255, 102, 0, 0.1);
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--orange-vibrant);
+            border: 1px solid rgba(255, 102, 0, 0.2);
+        }
+
+        .summary-text {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .summary-value {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--grey-text-dark);
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Generate stagger delays for cards */
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.15s; }
+        .card:nth-child(3) { animation-delay: 0.2s; }
+        .card:nth-child(4) { animation-delay: 0.25s; }
+        .card:nth-child(5) { animation-delay: 0.3s; }
+        .card:nth-child(6) { animation-delay: 0.35s; }
+        .card:nth-child(7) { animation-delay: 0.4s; }
+        .card:nth-child(8) { animation-delay: 0.45s; }
+        .card:nth-child(9) { animation-delay: 0.5s; }
+        .card:nth-child(10) { animation-delay: 0.55s; }
+
+        /* Progress Bar */
+        .progress-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.4);
+            z-index: 100;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--orange-vibrant);
+            width: 33.33%;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 10px rgba(255, 102, 0, 0.4);
+        }
+
+        @media (max-width: 1400px) {
+            .phase1-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+        @media (max-width: 1100px) {
+            .phase1-grid, .phase2-grid, .phase3-grid { grid-template-columns: repeat(3, 1fr); }
+            .summary-bar { flex-wrap: wrap; gap: 16px; }
+        }
+        @media (max-width: 800px) {
+            .phase1-grid, .phase2-grid, .phase3-grid { grid-template-columns: repeat(2, 1fr); }
+            .nav-container { flex-direction: column; gap: 16px; padding: 16px; }
+            .controls { flex-wrap: wrap; justify-content: center; }
+        }
+        @media (max-width: 600px) {
+            .phase1-grid, .phase2-grid, .phase3-grid { grid-template-columns: 1fr; }
+            .slide { padding: 12px 8px 40px 8px; gap: 16px; }
+            .slide-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+                padding: 16px 12px;
+            }
+            .header-left, .header-right { width: 100%; text-align: left; }
+            .header-left .title { font-size: 22px; line-height: 1.2; }
+            .summary-bar {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 16px 12px;
+                gap: 12px;
+                margin-bottom: 24px;
+            }
+            .summary-item { margin-left: 0 !important; }
+            .budget-amount { font-size: 18px; padding: 6px 12px; }
+            .controls { width: 100%; gap: 8px; }
+            .btn { font-size: 13px; padding: 8px 12px; flex: 1 1 auto; justify-content: center; }
+            .nav-container { padding: 12px 8px; }
+            .logo { font-size: 18px; }
+            .card { padding: 16px 12px; }
+            .cards-grid { padding-bottom: 16px; gap: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Liquid Background Elements -->
+    <div class="liquid-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <nav class="nav-container">
+        <div class="logo">
+            <span class="logo-icon">✽</span>
+            Doctori Qatar Investment
+        </div>
+        <div class="controls">
+            <button class="btn" id="prevBtn" onclick="prevSlide()" disabled>← Previous Phase</button>
+            <button class="btn active" id="nav1" onclick="goToSlide(1)">Phase 1</button>
+            <button class="btn" id="nav2" onclick="goToSlide(2)">Phase 2</button>
+            <button class="btn" id="nav3" onclick="goToSlide(3)">Phase 3</button>
+            <button class="btn" id="nextBtn" onclick="nextSlide()">Next Phase →</button>
+        </div>
+    </nav>
+
+    <div class="slides-wrapper">
+        <!-- PHASE 1 SLIDE -->
+        <div class="slide active" id="slide1">
+            <div class="slide-header">
+                <div class="header-left">
+                    <div class="subtitle">Funding Source & Role</div>
+                    <div class="title">Mr. Abdulrahman Al Jaidah — Primary Funder</div>
+                </div>
+                <div class="header-right">
+                    <div class="budget-label">Phase 1 Budget (Month 1 / Days 1–30)</div>
+                    <div class="budget-amount">QAR 64,000 – 81,500</div>
+                </div>
+            </div>
+
+            <div class="cards-grid phase1-grid">
+                <div class="card color-red">
+                    <div class="card-header">
+                        <div class="item-number">Item 1</div>
+                        <div class="card-title">Legal / PRO / Approvals</div>
+                    </div>
+                    <div class="card-amount">QAR 6,000 – 13,000</div>
+                    <div class="card-desc">
+                        • Lawyer: QAR 5k–10k<br>
+                        • PRO: QAR 1k–3k<br>
+                        • Appointed by Al Jaidah
+                    </div>
+                    <div class="card-footer">Leadership: <strong>Mr. Al Jaidah</strong></div>
+                </div>
+
+                <div class="card color-blue">
+                    <div class="card-header">
+                        <div class="item-number">Item 2</div>
+                        <div class="card-title">App Dev / Tech Setup</div>
+                    </div>
+                    <div class="card-amount">QAR 20,000</div>
+                    <div class="card-desc">Hosting, server setup, testing tools, notifications, security, deployment, and integration testing.</div>
+                    <div class="card-footer">Leadership: <strong>Mr. Murad</strong></div>
+                </div>
+
+                <div class="card color-teal">
+                    <div class="card-header">
+                        <div class="item-number">Item 2A</div>
+                        <div class="card-title">Hayat Muhammad — Coordination</div>
+                    </div>
+                    <div class="card-amount">QAR 5,000</div>
+                    <div class="card-desc">Coordinates execution across approvals, app development, clinic outreach, content, marketing, and operational follow-up.</div>
+                    <div class="card-footer">Reports to: <strong>Al Jaidah, Shahryar, Murad</strong></div>
+                </div>
+
+                <div class="card color-green">
+                    <div class="card-header">
+                        <div class="item-number">Item 3</div>
+                        <div class="card-title">Biz Dev / Clinic Outreach</div>
+                    </div>
+                    <div class="card-amount">QAR 10,000*</div>
+                    <div class="card-desc">Clinic meetings, hospital outreach, sales presentations, doctor info collection, follow-ups.</div>
+                    <div class="card-footer">Leadership: <strong>Isaiah Shahryar</strong></div>
+                </div>
+
+                <div class="card color-indigo">
+                    <div class="card-header">
+                        <div class="item-number">Item 4</div>
+                        <div class="card-title">Sales & Marketing Leadership</div>
+                    </div>
+                    <div class="card-amount">Included in Item 3*</div>
+                    <div class="card-desc">Strategic guidance and oversight supporting sales/marketing execution.</div>
+                    <div class="card-footer">Leadership: <strong>Isaiah Shahryar</strong></div>
+                </div>
+
+                <div class="card color-purple">
+                    <div class="card-header">
+                        <div class="item-number">Item 5</div>
+                        <div class="card-title">Content Creation with Models</div>
+                    </div>
+                    <div class="card-amount">QAR 6,000 – 10,000</div>
+                    <div class="card-desc">Short videos, clinic features, explainer content, social graphics, professional editing.</div>
+                    <div class="card-footer">Leadership: <strong>Isaiah Shahryar</strong></div>
+                </div>
+
+                <div class="card color-orange">
+                    <div class="card-header">
+                        <div class="item-number">Item 6</div>
+                        <div class="card-title">Digital Marketing / Soft Ads</div>
+                    </div>
+                    <div class="card-amount">QAR 1,000 – 2,000</div>
+                    <div class="card-desc">Light awareness only on Meta, Instagram, Google, TikTok.</div>
+                    <div class="card-footer">Leadership: <strong>Isaiah Shahryar</strong></div>
+                </div>
+
+                <div class="card color-pink">
+                    <div class="card-header">
+                        <div class="item-number">Item 7</div>
+                        <div class="card-title">Printed Materials</div>
+                    </div>
+                    <div class="card-amount">QAR 5,000</div>
+                    <div class="card-desc">Brochures, onboarding sheets, sales folders, roll-ups, display stands, posters.</div>
+                    <div class="card-footer">Leadership: <strong>Isaiah Shahryar</strong></div>
+                </div>
+
+                <div class="card color-darkblue">
+                    <div class="card-header">
+                        <div class="item-number">Item 8</div>
+                        <div class="card-title">CRM / Tools / Comms</div>
+                    </div>
+                    <div class="card-amount">QAR 1,000 – 1,500</div>
+                    <div class="card-desc">CRM, email/domain, WhatsApp Business API, project tracker, cloud storage.</div>
+                    <div class="card-footer">Leadership: <strong>Isaiah Shahryar</strong></div>
+                </div>
+
+                <div class="card color-yellow">
+                    <div class="card-header">
+                        <div class="item-number">Item 9</div>
+                        <div class="card-title">Contingency Reserve</div>
+                    </div>
+                    <div class="card-amount">QAR 10,000 – 15,000</div>
+                    <div class="card-desc">Extra legal costs, government delays, emergency technical fixes, extra meetings.</div>
+                    <div class="card-footer">Leadership: <strong>Isaiah Shahryar</strong></div>
+                </div>
+            </div>
+
+            <div class="summary-bar">
+                <div class="summary-item">
+                    <div class="badge min">MIN</div>
+                    <div>
+                        <div class="summary-text">Minimum Phase 1 Budget</div>
+                        <div class="summary-value">QAR 64,000</div>
+                    </div>
+                </div>
+                <div class="summary-item">
+                    <div class="badge max">MAX</div>
+                    <div>
+                        <div class="summary-text">Maximum Phase 1 Budget</div>
+                        <div class="summary-value">QAR 81,500</div>
+                    </div>
+                </div>
+                <div class="summary-item">
+                    <div class="badge com">COM</div>
+                    <div>
+                        <div class="summary-text">Combined Items 3 & 4 Budget</div>
+                        <div class="summary-value">QAR 10,000</div>
+                    </div>
+                </div>
+                <div class="summary-item">
+                    <div class="badge var">VAR</div>
+                    <div>
+                        <div class="summary-text">Variable / Reserve Range</div>
+                        <div class="summary-value">QAR 14,000 – 31,500</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PHASE 2 SLIDE -->
+        <div class="slide" id="slide2">
+            <div class="slide-header">
+                <div class="header-left">
+                    <div class="subtitle">Strategic Focus</div>
+                    <div class="title">Scale Operations, Collect Data, Strengthen Market Presence & Drive Adoption</div>
+                </div>
+                <div class="header-right">
+                    <div class="budget-label">Phase 2 Budget (Months 4–6 / Post-Month 1)</div>
+                    <div class="budget-amount">QAR 67,500 – 77,500</div>
+                </div>
+            </div>
+
+            <div class="cards-grid phase2-grid">
+                <div class="card color-red">
+                    <div class="card-header">
+                        <div class="item-number">Item 1</div>
+                        <div class="card-title">Business Dev (Marketing & Sales)</div>
+                    </div>
+                    <div class="card-amount">QAR 10,000</div>
+                    <div class="card-desc">Clinic & hospital outreach, partnerships, sales execution, onboarding, follow-ups.</div>
+                    <div class="card-footer">Leadership: <strong>Isaiah Shahryar</strong></div>
+                </div>
+
+                <div class="card color-blue">
+                    <div class="card-header">
+                        <div class="item-number">Item 2</div>
+                        <div class="card-title">Doctor & Clinic Data Collection</div>
+                    </div>
+                    <div class="card-amount">QAR 30,000</div>
+                    <div class="card-desc">Doctor and clinic data collection, verification, profiling, documentation, and data entry.</div>
+                    <div class="card-footer">Leadership: <strong>Mr. Murad & Team</strong></div>
+                </div>
+
+                <div class="card color-green">
+                    <div class="card-header">
+                        <div class="item-number">Item 3</div>
+                        <div class="card-title">Software Awareness Campaigns</div>
+                    </div>
+                    <div class="card-amount">QAR 1,500</div>
+                    <div class="card-desc">Digital marketing (Meta, Google, TikTok Ads) to build brand visibility and drive engagement.</div>
+                    <div class="card-footer">Leadership: <strong>Isaiah Shahryar</strong></div>
+                </div>
+
+                <div class="card color-darkblue">
+                    <div class="card-header">
+                        <div class="item-number">Item 4</div>
+                        <div class="card-title">Content Creation (with Models)</div>
+                    </div>
+                    <div class="card-amount">QAR 6,000 – 10,000</div>
+                    <div class="card-desc">Professional video & photo content, short-form videos, editing, captions, and launch creatives.</div>
+                    <div class="card-footer">Leadership: <strong>Isaiah Shahryar</strong></div>
+                </div>
+
+                <div class="card color-teal">
+                    <div class="card-header">
+                        <div class="item-number">Item 5</div>
+                        <div class="card-title">Printed Materials</div>
+                    </div>
+                    <div class="card-amount">QAR 5,000</div>
+                    <div class="card-desc">Printed materials for clinics, doctors, events, presentation materials, and display stands.</div>
+                    <div class="card-footer">Leadership: <strong>Isaiah Shahryar</strong></div>
+                </div>
+
+                <div class="card color-purple">
+                    <div class="card-header">
+                        <div class="item-number">Item 6</div>
+                        <div class="card-title">Technical Support Integration</div>
+                    </div>
+                    <div class="card-amount">Included in Item 2</div>
+                    <div class="card-desc">Ongoing system integration, API connections, technical troubleshooting for clinics.</div>
+                    <div class="card-footer">Leadership: <strong>Mr. Murad & Team</strong></div>
+                </div>
+
+                <div class="card color-pink">
+                    <div class="card-header">
+                        <div class="item-number">Item 7</div>
+                        <div class="card-title">Hayat Muhammad — Coordination</div>
+                    </div>
+                    <div class="card-amount">QAR 5,000</div>
+                    <div class="card-desc">Cross-functional coordination, ensuring all departments stay aligned and progress steadily.</div>
+                    <div class="card-footer">Reports to: <strong>Al Jaidah, Shahryar, Murad</strong></div>
+                </div>
+
+                <div class="card color-orange">
+                    <div class="card-header">
+                        <div class="item-number">Item 8</div>
+                        <div class="card-title">Contingency Reserve</div>
+                    </div>
+                    <div class="card-amount">QAR 10,000 – 15,000</div>
+                    <div class="card-desc">Emergency support, unexpected phase costs, and flexibility for operational scaling.</div>
+                    <div class="card-footer">Leadership: <strong>Isaiah Shahryar / Gen.</strong></div>
+                </div>
+            </div>
+
+            <div class="summary-bar">
+                <div class="summary-item">
+                    <div class="badge min">MIN</div>
+                    <div>
+                        <div class="summary-text">Minimum Phase 2 Budget</div>
+                        <div class="summary-value">QAR 67,500</div>
+                    </div>
+                </div>
+                <div class="summary-item">
+                    <div class="badge max">MAX</div>
+                    <div>
+                        <div class="summary-text">Maximum Phase 2 Budget</div>
+                        <div class="summary-value">QAR 77,500</div>
+                    </div>
+                </div>
+                <div class="summary-item" style="margin-left: auto;">
+                    <div class="badge var">TECH</div>
+                    <div>
+                        <div class="summary-text">Technical Support</div>
+                        <div class="summary-value">Included (Item 2)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PHASE 3 SLIDE -->
+        <div class="slide" id="slide3">
+            <div class="slide-header">
+                <div class="header-left">
+                    <div class="subtitle">Strategic Focus</div>
+                    <div class="title">Launch Preparation, Market Push & Patient Acquisition</div>
+                </div>
+                <div class="header-right">
+                    <div class="budget-label">Phase 3 Budget (Days 61–90)</div>
+                    <div class="budget-amount">QAR 53,000 – 161,000</div>
+                </div>
+            </div>
+
+            <div class="cards-grid phase3-grid">
+                <div class="card color-red">
+                    <div class="card-header">
+                        <div class="item-number">Item 1</div>
+                        <div class="card-title">Business Dev, Sales & Mktg</div>
+                    </div>
+                    <div class="card-amount">QAR 10,000</div>
+                    <div class="card-desc">Clinic follow-ups, sales meetings, marketing coordination, partnership outreach and launch reporting.</div>
+                    <div class="card-footer">Leadership: <strong>Isaiah Shahryar</strong></div>
+                </div>
+
+                <div class="card color-blue">
+                    <div class="card-header">
+                        <div class="item-number">Item 2</div>
+                        <div class="card-title">Digital & Social Media Marketing</div>
+                    </div>
+                    <div class="card-amount">QAR 5,000 – 6,000</div>
+                    <div class="card-desc">Social media awareness, doctor/clinic profile promotion, patient education content.</div>
+                    <div class="card-footer">Leadership: <strong>—</strong></div>
+                </div>
+
+                <div class="card color-green">
+                    <div class="card-header">
+                        <div class="item-number">Item 3</div>
+                        <div class="card-title">Paid Ads Campaign</div>
+                    </div>
+                    <div class="card-amount">QAR 3,000 – 5,000</div>
+                    <div class="card-desc">Paid media campaigns (Meta, Instagram, Google) to drive booking requests and patient acquisition.</div>
+                    <div class="card-footer">Leadership: <strong>—</strong></div>
+                </div>
+
+                <div class="card color-darkblue">
+                    <div class="card-header">
+                        <div class="item-number">Item 4</div>
+                        <div class="card-title">Launch Prep & Influencer Mktg</div>
+                    </div>
+                    <div class="card-amount">QAR 10,000 – 100,000</div>
+                    <div class="card-desc">Public launch visibility, influencer support, and final promotional push. *Requires separate approval.*</div>
+                    <div class="card-footer">Leadership: <strong>—</strong></div>
+                </div>
+
+                <div class="card color-teal">
+                    <div class="card-header">
+                        <div class="item-number">Item 5</div>
+                        <div class="card-title">Clinic Onboarding</div>
+                    </div>
+                    <div class="card-amount">QAR 20,000</div>
+                    <div class="card-desc">Clinic onboarding, doctor profile completion, clinic training support and operational setup.</div>
+                    <div class="card-footer">Leadership: <strong>Mr. Murad & Team</strong></div>
+                </div>
+
+                <div class="card color-purple">
+                    <div class="card-header">
+                        <div class="item-number">Item 6</div>
+                        <div class="card-title">Booking Systems</div>
+                    </div>
+                    <div class="card-amount">Included in Item 5</div>
+                    <div class="card-desc">Booking flow support, clinic dashboard support, and appointment confirmation setup.</div>
+                    <div class="card-footer">Leadership: <strong>Mr. Murad & Team</strong></div>
+                </div>
+
+                <div class="card color-pink">
+                    <div class="card-header">
+                        <div class="item-number">Item 7</div>
+                        <div class="card-title">Hayat Muhammad — Coordination</div>
+                    </div>
+                    <div class="card-amount">QAR 5,000</div>
+                    <div class="card-desc">Cross-functional coordination ensuring operational readiness for launch.</div>
+                    <div class="card-footer">Reports to: <strong>Al Jaidah, Shahryar, Murad</strong></div>
+                </div>
+
+                <div class="card color-orange">
+                    <div class="card-header">
+                        <div class="item-number">Item 8</div>
+                        <div class="card-title">Contingency Reserve</div>
+                    </div>
+                    <div class="card-amount">QAR 10,000 – 15,000</div>
+                    <div class="card-desc">Reserved for unexpected launch needs, extra ads, emergency support and technical fixes.</div>
+                    <div class="card-footer">Leadership: <strong>Isaiah Shahryar / Gen.</strong></div>
+                </div>
+            </div>
+
+            <div class="summary-bar">
+                <div class="summary-item">
+                    <div class="badge min">MIN</div>
+                    <div>
+                        <div class="summary-text">Base Monthly Cost (Excl. Launch)</div>
+                        <div class="summary-value">QAR 53,000</div>
+                    </div>
+                </div>
+                <div class="summary-item">
+                    <div class="badge max">MAX</div>
+                    <div>
+                        <div class="summary-text">Base Max Cost (Excl. Launch)</div>
+                        <div class="summary-value">QAR 61,000</div>
+                    </div>
+                </div>
+                <div class="summary-item" style="margin-left: auto;">
+                    <div class="badge var">VAR</div>
+                    <div>
+                        <div class="summary-text">Optional Launch Budget</div>
+                        <div class="summary-value">QAR 10,000 – 100,000</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 3;
+
+        function updateUI() {
+            // Update slides
+            document.querySelectorAll('.slide').forEach(slide => {
+                slide.classList.remove('active');
+            });
+            document.getElementById(`slide${currentSlide}`).classList.add('active');
+
+            // Update nav buttons
+            document.querySelectorAll('.controls .btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(`nav${currentSlide}`).classList.add('active');
+
+            // Update prev/next buttons
+            document.getElementById('prevBtn').disabled = currentSlide === 1;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+
+            // Update progress bar
+            const progress = (currentSlide / totalSlides) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+            
+            // Re-trigger animations by cloning and replacing (hack for pure css re-animation)
+            const activeSlide = document.getElementById(`slide${currentSlide}`);
+            activeSlide.style.animation = 'none';
+            activeSlide.offsetHeight; /* trigger reflow */
+            activeSlide.style.animation = null;
+        }
+
+        function goToSlide(n) {
+            currentSlide = n;
+            updateUI();
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                updateUI();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                currentSlide--;
+                updateUI();
+            }
+        }
+
+        // Add keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'Space') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+    </script>
+</body>
+</html>

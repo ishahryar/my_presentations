@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctori Qatar - Key Partner Job Descriptions</title>
+    <!-- Liquid-Glass Aesthetic: Orange, White, Grey Palette -->
+    <style>
+        :root {
+            /* Color Palette */
+            --orange-vibrant: #FF6600;
+            --orange-soft: #FF9955;
+            --white-pure: #FFFFFF;
+            --white-glass: rgba(255, 255, 255, 0.65);
+            --grey-text-dark: #333333;
+            --grey-text-light: #777777;
+            --grey-border: rgba(255, 255, 255, 0.4);
+            --grey-bg: #F0F2F5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--grey-bg);
+            color: var(--grey-text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            padding: 2rem;
+        }
+
+        /* --- Liquid Background Effect --- */
+        .liquid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            animation: float 20s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .blob-1 {
+            width: 600px;
+            height: 600px;
+            background: var(--orange-soft);
+            top: -100px;
+            left: -150px;
+            animation-delay: 0s;
+        }
+
+        .blob-2 {
+            width: 500px;
+            height: 500px;
+            background: var(--white-pure);
+            bottom: -50px;
+            right: -100px;
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            width: 400px;
+            height: 400px;
+            background: var(--orange-vibrant);
+            bottom: 20%;
+            left: 20%;
+            opacity: 0.3;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(100px, 50px) scale(1.1); }
+            100% { transform: translate(-50px, 100px) scale(0.9); }
+        }
+
+        /* --- Glassmorphism UI --- */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .glass-panel {
+            background: var(--white-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--grey-border);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+            padding: 3rem;
+        }
+
+        /* Header & Selector Area */
+        .header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .header h1 {
+            color: var(--orange-vibrant);
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            color: var(--grey-text-light);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .selector-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .selector-container label {
+            font-weight: 600;
+            color: var(--grey-text-dark);
+            font-size: 1.1rem;
+        }
+
+        select {
+            padding: 0.8rem 1.5rem;
+            font-size: 1.05rem;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            border-radius: 12px;
+            background-color: rgba(255, 255, 255, 0.9);
+            color: var(--grey-text-dark);
+            cursor: pointer;
+            outline: none;
+            transition: all 0.3s ease;
+            min-width: 320px;
+            font-family: inherit;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF6600' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1em;
+        }
+
+        select:focus {
+            border-color: var(--orange-vibrant);
+            box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.2);
+        }
+
+        /* Content Area */
+        .content-card {
+            margin-top: 2rem;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .profile-header {
+            border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .profile-name {
+            font-size: 2.2rem;
+            color: var(--grey-text-dark);
+            margin-bottom: 0.25rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .profile-title {
+            font-size: 1.2rem;
+            color: var(--orange-vibrant);
+            font-weight: 700;
+        }
+
+        .section {
+            margin-bottom: 2.5rem;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            color: var(--grey-text-dark);
+            margin-bottom: 1.25rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title::before {
+            content: '';
+            display: block;
+            width: 6px;
+            height: 24px;
+            background: var(--orange-vibrant);
+            border-radius: 4px;
+        }
+
+        .summary-text {
+            font-size: 1.1rem;
+            color: var(--grey-text-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .subsection {
+            margin-bottom: 1.75rem;
+        }
+
+        .subsection-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--grey-text-dark);
+            margin-bottom: 0.75rem;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        li {
+            position: relative;
+            padding-left: 1.75rem;
+            margin-bottom: 0.8rem;
+            color: var(--grey-text-dark);
+            font-size: 1.05rem;
+        }
+
+        li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--orange-vibrant);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            color: var(--grey-text-light);
+            padding: 4rem 2rem;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .glass-panel { padding: 1.5rem; }
+            .section { padding: 1.5rem; }
+            .selector-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            select { min-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Liquid Background Elements -->
+    <div class="liquid-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <div class="glass-panel header">
+            <h1>Key Partner Job Descriptions</h1>
+            <p>Select an individual below to view their roles and responsibilities.</p>
+            
+            <div class="selector-container">
+                <label for="personSelect">Select Partner:</label>
+                <select id="personSelect" onchange="renderDescription()">
+                    <option value="" disabled selected>-- Choose a profile --</option>
+                    <!-- Options populated by JavaScript -->
+                </select>
+            </div>
+        </div>
+
+        <div id="contentArea" class="glass-panel content-card" style="display: none;">
+            <!-- Content injected here via JavaScript -->
+        </div>
+        
+        <div id="emptyState" class="glass-panel content-card empty-state">
+            Please select a partner from the dropdown menu above to view their job description.
+        </div>
+    </div>
+
+    <script>
+        /**
+         * JOB DESCRIPTION DATA
+         */
+        const jobData = {
+            "abdulrahman_al_jaidah": {
+                id: "1",
+                name: "Abdulrahman Al Jaidah",
+                title: "Founder / Owner / Strategic Investor",
+                summary: "Abdulrahman Al Jaidah is the Founder and strategic owner of Doctori. His primary responsibility is to define the company's vision, approve the strategic direction, provide investment support, and ensure the business is positioned correctly within Qatar's healthcare, government, and commercial environment. He is the final decision-maker on major business direction, funding, partnerships, government alignment, high-level relationships, and long-term growth strategy.",
+                coreResponsibilities: [
+                    {
+                        title: "1. Vision, Mission, and Strategic Direction",
+                        items: [
+                            "Define the overall vision and mission of Doctori.",
+                            "Ensure the platform is aligned with the original business purpose.",
+                            "Approve major business direction before execution.",
+                            "Confirm the long-term positioning of Doctori as a verified healthcare booking and clinic-growth platform.",
+                            "Ensure the company does not drift into unnecessary features, weak partnerships, or non-strategic spending."
+                        ]
+                    },
+                    {
+                        title: "2. Funding and Investment Support",
+                        items: [
+                            "Provide initial investment support for the business.",
+                            "Approve development, marketing, legal, and operational budgets.",
+                            "Support future funding needs as the company grows.",
+                            "Help assess whether additional investors, strategic partners, or funding sources should be introduced.",
+                            "Monitor the financial direction of the project and ensure funds are spent where they create traction."
+                        ]
+                    },
+                    {
+                        title: "3. Government, Ministry, and Legal Network Support",
+                        items: [
+                            "Assist in connecting Doctori with the right government, ministry, healthcare, and regulatory contacts.",
+                            "Support the appointment of a qualified lawyer and PRO/government-relations team.",
+                            "Help ensure the company is aligned with Ministry of Public Health requirements and Qatar government regulations.",
+                            "Support the process of securing approvals, licenses, activity updates, and healthcare-related permissions.",
+                            "Use his network to open doors where official guidance and high-level access are required."
+                        ]
+                    },
+                    {
+                        title: "4. High-Level Business Development",
+                        items: [
+                            "Attend high-level meetings with hospitals, major clinics, healthcare groups, investors, and strategic partners.",
+                            "Use his reputation, name, and business credibility to support major deal closures.",
+                            "Help establish trust with senior decision-makers.",
+                            "Support introductions to hospital owners, clinic groups, ministry contacts, and large healthcare institutions."
+                        ]
+                    },
+                    {
+                        title: "5. Approval and Governance",
+                        items: [
+                            "Review major project documents, app updates, business proposals, policies, and strategic decisions.",
+                            "Approve major iterations before they go live.",
+                            "Ensure development, marketing, sales, and operations remain aligned with the company vision.",
+                            "Receive regular updates from management and provide strategic decisions on next steps.",
+                            "Ensure that the business is run with proper reporting, accountability, and financial discipline."
+                        ]
+                    }
+                ],
+                additional: [
+                    "Approve final company structure and whether Doctori operates under Silverhawk first or later spins off into a separate company.",
+                    "Approve shareholding and compensation structure among partners.",
+                    "Approve JV agreement direction with SKILLED / Murad.",
+                    "Approve legal documents before execution.",
+                    "Approve key clinic/hospital partnership agreements.",
+                    "Ensure risk is controlled before major public launch.",
+                    "Ensure all parties are performing according to their agreed responsibilities."
+                ],
+                deliverables: [
+                    "Final approval of project direction.",
+                    "Funding approval.",
+                    "Legal and PRO appointment support.",
+                    "Strategic government and hospital introductions.",
+                    "Approval of company structure and partnership framework.",
+                    "Regular executive decision-making."
+                ]
+            },
+            "abdullah_al_murad": {
+                id: "2",
+                name: "Mr. Abdullah Al Murad / SKILLED",
+                title: "IT Head / Technology Partner / Development Lead",
+                summary: "Mr. Murad, through SKILLED, will lead the full technical development, deployment, maintenance, integration, and long-term technology support of the Doctori platform. His responsibility is to make sure the application is built according to the vision approved by Abdulrahman Al Jaidah and operates reliably across web, iOS, Android, admin dashboard, clinic dashboard, and patient booking systems.",
+                coreResponsibilities: [
+                    {
+                        title: "1. Application Development",
+                        items: [
+                            "Lead the complete development of the Doctori platform.",
+                            "Build the web application, iOS app, Android app, admin dashboard, clinic dashboard, doctor profile system, patient booking system, and review system.",
+                            "Ensure the app is simple, fast, secure, scalable, and easy to use.",
+                            "Ensure the product is developed according to the approved MVP scope.",
+                            "Prevent unnecessary overbuilding before traction is proven."
+                        ]
+                    },
+                    {
+                        title: "2. Technical Team Management",
+                        items: [
+                            "Assign and manage the SKILLED development team.",
+                            "Ensure developers, designers, testers, and technical support staff are aligned.",
+                            "Maintain development timelines.",
+                            "Provide regular progress updates to Abdulrahman Al Jaidah and Isaiah Shahryar.",
+                            "Ensure technical execution stays organized and accountable."
+                        ]
+                    },
+                    {
+                        title: "3. System Reliability and Maintenance",
+                        items: [
+                            "Ensure the platform remains live, stable, and operational.",
+                            "Monitor app performance, bugs, downtime, errors, and user issues.",
+                            "Provide ongoing maintenance, updates, patches, and improvements.",
+                            "Ensure issues are resolved quickly.",
+                            "Maintain long-term support after launch."
+                        ]
+                    },
+                    {
+                        title: "4. Clinic and Hospital Integration",
+                        items: [
+                            "Assess each clinic's existing CRM, booking system, or internal software.",
+                            "Determine the best integration method for each clinic.",
+                            "Support API integration where possible.",
+                            "Support manual or semi-manual integration where full API integration is not practical.",
+                            "Ensure Doctori does not create confusion or workflow disruption for clinics.",
+                            "Build integration processes that are simple enough for clinic staff to use daily."
+                        ]
+                    },
+                    {
+                        title: "5. Technical Training for Clinics",
+                        items: [
+                            "Train clinics, hospitals, and healthcare providers on how to use the Doctori system.",
+                            "Support onboarding for receptionists, clinic managers, doctors, and admin staff.",
+                            "Provide training materials, walkthroughs, and demos.",
+                            "Ensure clinics understand how to manage bookings, profiles, schedules, and appointment confirmations."
+                        ]
+                    },
+                    {
+                        title: "6. Technical Support and Customer Service",
+                        items: [
+                            "Handle technical support issues raised by clinics, hospitals, doctors, and internal team members.",
+                            "Support customer service related to app functionality, login issues, dashboard usage, integration, notifications, and system performance.",
+                            "Provide technical escalation support when operational teams cannot resolve issues."
+                        ]
+                    },
+                    {
+                        title: "7. Sales and Demo Support",
+                        items: [
+                            "Attend selected sales meetings when technical explanation is needed.",
+                            "Demonstrate how the app works to clinics and hospitals.",
+                            "Explain integration possibilities clearly.",
+                            "Support Isaiah Shahryar and the sales team during technical discussions.",
+                            "Help remove technical doubts that may prevent clinics from joining."
+                        ]
+                    },
+                    {
+                        title: "8. Legal and PRO Coordination",
+                        items: [
+                            "Work with the lawyer and PRO team once appointed.",
+                            "Coordinate documents required for approvals, licensing, activity updates, ministry communication, and healthcare compliance.",
+                            "Ensure business development does not move ahead of legal approval.",
+                            "Confirm that clinic onboarding and marketing remain aligned with Qatar rules and regulations.",
+                            "Support Abdulrahman Al Jaidah in tracking legal and government approval progress."
+                        ]
+                    }
+                ],
+                additional: [
+                    "Maintain technical documentation.",
+                    "Prepare user manuals and clinic onboarding guides.",
+                    "Create a bug-tracking and issue-resolution process.",
+                    "Ensure source code ownership and IP terms are clearly defined in the JV agreement.",
+                    "Ensure hosting, backups, security, and disaster recovery are properly handled.",
+                    "Ensure the application complies with healthcare data privacy and security requirements.",
+                    "Build reporting dashboards for clinic performance, booking activity, and user behavior.",
+                    "Support future product improvements based on real clinic and patient feedback."
+                ],
+                deliverables: [
+                    "Final technical scope.",
+                    "Development timeline.",
+                    "Working MVP.",
+                    "Clinic dashboard.",
+                    "Admin dashboard.",
+                    "Patient booking flow.",
+                    "Review system.",
+                    "Integration plan.",
+                    "Maintenance and support plan.",
+                    "Clinic training and demo support."
+                ]
+            },
+            "isaiah_shahryar": {
+                id: "3",
+                name: "Isaiah Shahryar / Silverhawk",
+                title: "Sales & Marketing Head / Business Development Lead / Stakeholder Partner",
+                summary: "Isaiah Shahryar is responsible for leading the business execution side of Doctori, including sales, marketing, clinic onboarding, hospital outreach, business development, go-to-market strategy, market positioning, and overall coordination between the founder, development team, legal/PRO team, clinics, hospitals, and marketing execution. His role is critical because Doctori will not succeed only by building the app. The business succeeds only if clinics join, doctors are verified, patients trust the platform, and the market uses the system.",
+                coreResponsibilities: [
+                    {
+                        title: "1. Overall Business Coordination",
+                        items: [
+                            "Coordinate between Abdulrahman Al Jaidah, Murad / SKILLED, Hayat, legal/PRO teams, clinics, hospitals, and marketing teams.",
+                            "Ensure the founder's vision is translated into practical execution.",
+                            "Keep all departments aligned with the project priorities.",
+                            "Track decisions, deadlines, meetings, and action items.",
+                            "Ensure the project does not lose momentum."
+                        ]
+                    },
+                    {
+                        title: "2. Sales and Business Development",
+                        items: [
+                            "Lead outreach to clinics, hospitals, doctors, healthcare groups, home-care providers, and potential partners.",
+                            "Build the first 100 clinic/hospital target list.",
+                            "Prioritize private clinics first, especially dental, dermatology, aesthetics, pediatrics, GP clinics, physiotherapy, and home-care providers if legally approved.",
+                            "Arrange meetings with clinic owners, medical directors, clinic managers, and decision-makers.",
+                            "Present Doctori as a clinic-growth and booking platform, not just an app.",
+                            "Secure early clinic commitments and pilot partners.",
+                            "Build trust with healthcare providers and show measurable value."
+                        ]
+                    },
+                    {
+                        title: "3. Marketing Strategy",
+                        items: [
+                            "Lead the full marketing direction of Doctori.",
+                            "Develop the brand positioning, messaging, and launch strategy.",
+                            "Prepare digital campaigns, social media strategy, awareness campaigns, and patient acquisition campaigns.",
+                            "Build marketing assets for doctors, clinics, and patients.",
+                            "Coordinate content creation, videos, reels, clinic promotions, doctor profile content, and educational campaigns.",
+                            "Ensure marketing starts before launch, not after the app is finished."
+                        ]
+                    },
+                    {
+                        title: "4. Clinic and Doctor Onboarding",
+                        items: [
+                            "Lead the onboarding strategy for clinics and doctors.",
+                            "Ensure clinics understand the value of Doctori.",
+                            "Coordinate with Murad and Hayat for technical onboarding and training.",
+                            "Ensure clinic data, doctor information, specialties, services, and schedules are collected properly.",
+                            "Help define what makes a clinic qualified to be listed.",
+                            "Ensure doctor and clinic verification is coordinated with legal/regulatory guidance."
+                        ]
+                    },
+                    {
+                        title: "5. Legal and PRO Coordination",
+                        items: [
+                            "Work with the lawyer and PRO team once appointed.",
+                            "Coordinate documents required for approvals, licensing, activity updates, ministry communication, and healthcare compliance.",
+                            "Ensure business development does not move ahead of legal approval.",
+                            "Confirm that clinic onboarding and marketing remain aligned with Qatar rules and regulations.",
+                            "Support Abdulrahman Al Jaidah in tracking legal and government approval progress."
+                        ]
+                    },
+                    {
+                        title: "6. Revenue Model and Commercial Strategy",
+                        items: [
+                            "Help define how Doctori will generate revenue.",
+                            "Build pricing models for clinics, doctors, featured listings, booking fees, subscriptions, marketing packages, or pilot offers.",
+                            "Prepare commercial offers for early clinics.",
+                            "Develop pilot packages and long-term paid packages.",
+                            "Track whether clinics are receiving measurable value."
+                        ]
+                    },
+                    {
+                        title: "7. Market Launch and Awareness",
+                        items: [
+                            "Build the launch plan.",
+                            "Coordinate digital ads, social media promotions, printed materials, clinic campaigns, and awareness campaigns.",
+                            "Prepare campaigns that explain the problem Doctori solves: helping patients find trusted doctors faster.",
+                            "Build patient trust before public launch.",
+                            "Coordinate clinic launch announcements and doctor profile promotions."
+                        ]
+                    }
+                ],
+                additional: [
+                    "Prepare sales scripts and objection-handling documents.",
+                    "Prepare clinic proposal decks.",
+                    "Prepare doctor onboarding forms.",
+                    "Prepare clinic ROI arguments.",
+                    "Build partnership strategy with pharmacies, insurance contacts, healthcare influencers, and corporate HR departments.",
+                    "Create weekly progress reports for the founder.",
+                    "Track sales pipeline and clinic onboarding status.",
+                    "Build the go-to-market budget.",
+                    "Monitor marketing performance and adjust campaigns.",
+                    "Ensure the company remains focused on traction: clinics, doctors, bookings, reviews, and revenue."
+                ],
+                deliverables: [
+                    "Sales and marketing plan.",
+                    "Clinic target list.",
+                    "Clinic pitch deck.",
+                    "Doctor onboarding process.",
+                    "Marketing budget.",
+                    "Launch campaign plan.",
+                    "First clinic commitments.",
+                    "Awareness campaign.",
+                    "Weekly business development report.",
+                    "Path to 10 clinics, 50 verified doctors, and 500 booking requests."
+                ]
+            },
+            "hayat_mohammed": {
+                id: "4",
+                name: "Hayat Mohammed",
+                title: "IT Support and Software Integration Lead",
+                summary: "Hayat Mohammed will support the IT, integration, administrative coordination, documentation, and operational execution between the technical team, sales team, clinics, hospitals, and internal stakeholders. His role is to keep communication, documentation, follow-up, and technical coordination organized so the business does not become chaotic during development, onboarding, and launch.",
+                coreResponsibilities: [
+                    {
+                        title: "1. Technical Coordination",
+                        items: [
+                            "Assist Murad and the SKILLED team with technical coordination.",
+                            "Support integration planning between Doctori and clinic systems.",
+                            "Help gather technical requirements from clinics.",
+                            "Support communication between clinics and the development team.",
+                            "Help document each clinic's software setup, CRM system, booking process, and integration needs."
+                        ]
+                    },
+                    {
+                        title: "2. Software Integration Support",
+                        items: [
+                            "Assist with the integration of Doctori into clinic systems where required.",
+                            "Help assess clinic CRM/booking workflows.",
+                            "Coordinate technical information between the client and development team.",
+                            "Support testing of integrations.",
+                            "Help ensure clinics can use the platform smoothly after onboarding."
+                        ]
+                    },
+                    {
+                        title: "3. Administrative and Documentation Duties",
+                        items: [
+                            "Document meetings, decisions, tasks, and follow-ups.",
+                            "Prepare action item summaries after meetings.",
+                            "Track who is responsible for each task.",
+                            "Follow up with internal and external parties.",
+                            "Keep records of clinic communication, technical requirements, onboarding status, and pending issues.",
+                            "Ensure all important conversations are documented and easy to reference."
+                        ]
+                    },
+                    {
+                        title: "4. Internal Communication",
+                        items: [
+                            "Act as a communication bridge between the IT team, sales/marketing team, clinics, and leadership.",
+                            "Ensure information is not lost between meetings.",
+                            "Keep all stakeholders updated on pending tasks.",
+                            "Support coordination between Isaiah Shahryar, Murad, Abdulrahman Al Jaidah, and external providers."
+                        ]
+                    },
+                    {
+                        title: "5. Sales and Meeting Support",
+                        items: [
+                            "Accompany Isaiah Shahryar in selected clinic or hospital meetings when technical explanation is needed.",
+                            "Help explain the technical side of the platform in simple language.",
+                            "Document client requirements during meetings.",
+                            "Coordinate follow-up with Murad's team after technical discussions.",
+                            "Help ensure client expectations are correctly communicated to the development team."
+                        ]
+                    },
+                    {
+                        title: "6. Operational Support",
+                        items: [
+                            "Help monitor onboarding progress for clinics.",
+                            "Track technical support requests.",
+                            "Help coordinate app-related issues between users and developers.",
+                            "Support clinic training and post-onboarding follow-up.",
+                            "Help ensure the platform is functioning properly during early launch."
+                        ]
+                    },
+                    {
+                        title: "7. Legal and PRO Coordination",
+                        items: [
+                            "Work with the lawyer and PRO team once appointed.",
+                            "Coordinate documents required for approvals, licensing, activity updates, ministry communication, and healthcare compliance.",
+                            "Ensure business development does not move ahead of legal approval.",
+                            "Confirm that clinic onboarding and marketing remain aligned with Qatar rules and regulations.",
+                            "Support Abdulrahman Al Jaidah in tracking legal and government approval progress."
+                        ]
+                    }
+                ],
+                additional: [
+                    "Maintain a master project tracker.",
+                    "Maintain a clinic onboarding tracker.",
+                    "Maintain a technical issue tracker.",
+                    "Maintain meeting minutes and decision logs.",
+                    "Support user acceptance testing.",
+                    "Support demo preparation.",
+                    "Support training material preparation.",
+                    "Help prepare reports for leadership.",
+                    "Coordinate with the PRO/legal team when technical documentation is required."
+                ],
+                deliverables: [
+                    "Meeting notes and action-item tracker.",
+                    "Clinic integration notes.",
+                    "Technical requirement documents.",
+                    "CRM/integration checklist.",
+                    "Onboarding tracker.",
+                    "Issue tracker.",
+                    "Weekly coordination report.",
+                    "Support for sales and clinic technical meetings."
+                ]
+            }
+        };
+
+        // Initialize the dropdown options on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const select = document.getElementById('personSelect');
+            
+            for (const [key, data] of Object.entries(jobData)) {
+                const option = document.createElement('option');
+                option.value = key;
+                option.textContent = data.name; 
+                select.appendChild(option);
+            }
+        });
+
+        // Render the description when selection changes
+        function renderDescription() {
+            const select = document.getElementById('personSelect');
+            const contentArea = document.getElementById('contentArea');
+            const emptyState = document.getElementById('emptyState');
+            
+            const selectedKey = select.value;
+            if (!selectedKey || !jobData[selectedKey]) return;
+
+            const data = jobData[selectedKey];
+
+            // Hide empty state, show content
+            emptyState.style.display = 'none';
+            contentArea.style.display = 'block';
+
+            // Reset transition state
+            contentArea.style.opacity = 0;
+            contentArea.style.transform = 'translateY(10px)';
+
+            // Build HTML
+            let html = `
+                <div class="profile-header">
+                    <h2 class="profile-name">${data.name}</h2>
+                    <div class="profile-title">${data.title}</div>
+                </div>
+                
+                <div class="section">
+                    <h3 class="section-title">Role Summary</h3>
+                    <p class="summary-text">${data.summary}</p>
+                </div>
+                
+                <div class="section">
+                    <h3 class="section-title">Core Responsibilities</h3>
+            `;
+
+            if (data.coreResponsibilities && data.coreResponsibilities.length > 0) {
+                data.coreResponsibilities.forEach(core => {
+                    html += `
+                    <div class="subsection">
+                        <h4 class="subsection-title">${core.title}</h4>
+                        <ul>
+                            ${core.items.map(item => `<li>${item}</li>`).join('')}
+                        </ul>
+                    </div>
+                    `;
+                });
+            }
+
+            if (data.additional && data.additional.length > 0) {
+                html += `
+                <div class="section">
+                    <h3 class="section-title">Additional Responsibilities Needed</h3>
+                    <ul>
+                        ${data.additional.map(item => `<li>${item}</li>`).join('')}
+                    </ul>
+                </div>
+                `;
+            }
+
+            if (data.deliverables && data.deliverables.length > 0) {
+                html += `
+                <div class="section">
+                    <h3 class="section-title">Key Deliverables</h3>
+                    <ul>
+                        ${data.deliverables.map(item => `<li>${item}</li>`).join('')}
+                    </ul>
+                </div>
+                `;
+            }
+
+            // Inject HTML and trigger transition
+            contentArea.innerHTML = html;
+            
+            setTimeout(() => {
+                contentArea.style.opacity = 1;
+                contentArea.style.transform = 'translateY(0)';
+            }, 50);
+        }
+    </script>
+</body>
+</html>

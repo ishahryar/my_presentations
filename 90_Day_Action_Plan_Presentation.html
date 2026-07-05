@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctori Qatar - 90-Day Action Plan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        :root {
+            /* Liquid-Glass Orange, White, Grey Palette */
+            --orange-vibrant: #FF6600;
+            --orange-soft: #FF9955;
+            --white-pure: #FFFFFF;
+            --white-glass: rgba(255, 255, 255, 0.65);
+            --grey-text-dark: #333333;
+            --grey-text-light: #777777;
+            --grey-border: rgba(255, 255, 255, 0.4);
+            --grey-bg: #F0F2F5;
+            
+            /* Retaining original text vars for compatibility if needed, but pointing to our new palette */
+            --text-main: var(--grey-text-dark);
+            --text-muted: var(--grey-text-light);
+            --card-border: var(--grey-border);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--grey-bg);
+            color: var(--grey-text-dark);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* --- Liquid Background Effect --- */
+        .liquid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            animation: float 20s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .blob-1 {
+            width: 600px;
+            height: 600px;
+            background: var(--orange-soft);
+            top: -100px;
+            left: -150px;
+            animation-delay: 0s;
+        }
+
+        .blob-2 {
+            width: 500px;
+            height: 500px;
+            background: var(--white-pure);
+            bottom: -50px;
+            right: -100px;
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            width: 400px;
+            height: 400px;
+            background: var(--orange-vibrant);
+            bottom: 20%;
+            left: 20%;
+            opacity: 0.3;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(100px, 50px) scale(1.1); }
+            100% { transform: translate(-50px, 100px) scale(0.9); }
+        }
+
+        /* --- Typography --- */
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            color: var(--grey-text-dark);
+        }
+
+        /* --- Glassmorphism Mixin/Class --- */
+        .glass-panel {
+            background: var(--white-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--grey-border);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 4rem 2rem 3rem;
+            position: relative;
+            z-index: 1;
+            margin: 2rem auto;
+            max-width: 1400px;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid var(--grey-border);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            color: var(--orange-vibrant);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            color: var(--grey-text-dark);
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.125rem;
+            color: var(--grey-text-light);
+            max-width: 600px;
+            margin-bottom: 1.5rem;
+        }
+
+        /* New Link Button */
+        .nav-link-btn {
+            display: inline-block;
+            background: var(--orange-vibrant);
+            color: var(--white-pure);
+            padding: 0.8rem 1.8rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 102, 0, 0.3);
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .nav-link-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 102, 0, 0.4);
+            background: #e65c00;
+        }
+
+        /* Columns Layout */
+        .phases-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Individual Column */
+        .phase-column {
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .phase-column:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Top Header in Column */
+        .phase-header {
+            border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+            padding-bottom: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .phase-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--orange-vibrant);
+        }
+
+        .phase-days {
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--grey-text-dark);
+            padding: 0.35rem 0.85rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        /* Section within Column */
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin: 1.5rem 0 1rem;
+            line-height: 1.3;
+            color: var(--grey-text-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .task-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            counter-reset: task-counter;
+        }
+
+        .task-list li {
+            position: relative;
+            padding-left: 1.75rem;
+            margin-bottom: 0.875rem;
+            color: var(--grey-text-dark);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: flex-start;
+            counter-increment: task-counter;
+            font-weight: 500;
+        }
+
+        .task-list li::before {
+            content: counter(task-counter) ".";
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-weight: 800;
+            color: var(--orange-vibrant);
+        }
+
+        /* Milestone Blocks */
+        .milestone-block {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            margin-top: auto; /* Pushes to bottom */
+            border-left: 6px solid var(--orange-soft);
+        }
+
+        .phase-column:nth-child(2) .milestone-block { border-left-color: var(--orange-vibrant); }
+        .phase-column:nth-child(3) .milestone-block { border-left-color: var(--orange-vibrant); }
+
+        .milestone-title {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--grey-text-dark);
+        }
+
+        .milestone-title i {
+            color: var(--orange-vibrant);
+        }
+
+        .target-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .target-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: var(--grey-text-dark);
+            font-weight: 600;
+        }
+
+        .target-item i {
+            flex-shrink: 0;
+            width: 16px;
+            height: 16px;
+            margin-top: 2px;
+            color: var(--orange-vibrant);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            position: relative;
+            z-index: 1;
+            margin: 0 auto 2rem;
+            max-width: 1400px;
+        }
+
+        .footer h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: var(--orange-vibrant);
+        }
+
+        .footer p {
+            font-size: 1.15rem;
+            color: var(--grey-text-light);
+            font-weight: 500;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .phases-container {
+                gap: 1.5rem;
+                padding: 0 1.5rem 4rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .phases-container {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .phase-column {
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Liquid Background Elements -->
+    <div class="liquid-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <section class="hero glass-panel">
+        <div class="badge">Executive Summary</div>
+        <h1>Doctori Qatar</h1>
+        <p>A strategic 90-day action plan focused on controlled spending, aggressive clinic onboarding, and proving the business model.</p>
+        <!-- Newly inserted link to the Job Descriptions page -->
+        <a href="../JobDescriptions/interactive_descriptions.html" class="nav-link-btn">View Key Partner Job Descriptions</a>
+    </section>
+
+    <div class="phases-container">
+        
+        <!-- Phase 1: Days 1-30 (Combined old Phase 1 and 2) -->
+        <div class="phase-column glass-panel">
+            <div class="phase-header">
+                <div class="phase-number">Phase 1</div>
+                <div class="phase-days">Days 1–30</div>
+            </div>
+            
+            <h3 class="section-title">Decision, Structure & Budget</h3>
+            <ul class="task-list">
+                <li>Confirm MVP approval & total development budget.</li>
+                <li>Confirm marketing and launch budget.</li>
+                <li>Confirm leadership responsibilities & full-time team requirements.</li>
+                <li>Confirm development team scope.</li>
+                <li>Confirm clinic onboarding strategy & first target specialties.</li>
+                <li>Prepare clinic pitch deck & investor/internal project brief.</li>
+                <li>Prepare first 100 clinic and hospital target list.</li>
+                <li>Confirm share distribution & compensation structure discussions.</li>
+                <li>Confirm whether Doctori operates under Silverhawk TMA first.</li>
+                <li>Confirm whether a separate Doctori bank account can be opened.</li>
+            </ul>
+
+            <h3 class="section-title">Start Development & Market Prep</h3>
+            <ul class="task-list">
+                <li>Development team starts MVP build.</li>
+                <li>Finalize Doctori branding and message.</li>
+                <li>Build sales presentation, onboarding forms, and verification checklists.</li>
+                <li>Start outreach to private clinics, hospitals, and healthcare groups.</li>
+                <li>Start preparing social media channels & create first awareness content.</li>
+                <li>Prepare digital ad campaign structure & launch campaign plan.</li>
+                <li>Prepare printed materials for doctors and clinics.</li>
+                <li>Prepare budget for clinic meetings, travel, printing, and digital promotion.</li>
+            </ul>
+        </div>
+
+        <!-- Phase 2: Days 31-60 (Old Phase 3) -->
+        <div class="phase-column glass-panel">
+            <div class="phase-header">
+                <div class="phase-number">Phase 2</div>
+                <div class="phase-days">Days 31–60</div>
+            </div>
+            
+            <h3 class="section-title">Clinic Onboarding & Early Commitments</h3>
+            <ul class="task-list">
+                <li>Conduct direct meetings with clinics (Focus on private, dental, dermatology, aesthetics, pediatrics, GP, physiotherapy, home care).</li>
+                <li>Secure first clinic commitments & collect details.</li>
+                <li>Collect doctor details & verify listed doctors/clinics.</li>
+                <li>Build sample clinic and doctor profiles.</li>
+                <li>Prepare clinic staff training process.</li>
+                <li>Start soft awareness campaigns & content creation.</li>
+                <li>Prepare launch videos, social media promotions, brochures, and QR materials.</li>
+                <li>Begin building patient awareness around the problem Doctori solves.</li>
+            </ul>
+
+            <div class="milestone-block">
+                <div class="milestone-title">
+                    <i data-lucide="flag"></i> Target by Day 60
+                </div>
+                <div class="target-grid">
+                    <div class="target-item"><i data-lucide="chevron-right"></i> 10–15 serious clinic commitments</div>
+                    <div class="target-item"><i data-lucide="chevron-right"></i> Strong pipeline of additional clinics</div>
+                    <div class="target-item"><i data-lucide="chevron-right"></i> Initial doctor data collected</div>
+                    <div class="target-item"><i data-lucide="chevron-right"></i> Marketing assets prepared</div>
+                    <div class="target-item"><i data-lucide="chevron-right"></i> MVP development progressing</div>
+                    <div class="target-item"><i data-lucide="chevron-right"></i> Printed clinic materials ready</div>
+                    <div class="target-item"><i data-lucide="chevron-right"></i> Awareness campaign softly launched</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phase 3: Days 61-90 (Old Phase 4) -->
+        <div class="phase-column glass-panel">
+            <div class="phase-header">
+                <div class="phase-number">Phase 3</div>
+                <div class="phase-days">Days 61–90</div>
+            </div>
+            
+            <h3 class="section-title">Pre-Launch, Awareness & Market Push</h3>
+            <ul class="task-list">
+                <li>Finalize first group of clinics & verified doctor profiles.</li>
+                <li>Test patient booking flow, dashboards, confirmation process, and review system.</li>
+                <li>Train clinic staff.</li>
+                <li>Launch digital awareness & social media promotions.</li>
+                <li>Start patient acquisition, clinic referral, and doctor profile campaigns.</li>
+                <li>Start booking request campaigns.</li>
+                <li>Distribute printed materials to clinics and doctors.</li>
+                <li>Track booking interest and early user sign-ups.</li>
+                <li>Prepare launch performance report.</li>
+            </ul>
+
+            <div class="milestone-block">
+                <div class="milestone-title">
+                    <i data-lucide="trophy"></i> First Major Business Target
+                </div>
+                <div class="target-grid">
+                    <div class="target-item"><i data-lucide="star"></i> 10 clinics onboarded</div>
+                    <div class="target-item"><i data-lucide="star"></i> 50 verified doctors listed</div>
+                    <div class="target-item"><i data-lucide="star"></i> Patient awareness campaign active</div>
+                    <div class="target-item"><i data-lucide="star"></i> Digital marketing active</div>
+                    <div class="target-item"><i data-lucide="star"></i> Printed materials distributed</div>
+                    <div class="target-item"><i data-lucide="star"></i> Booking system tested</div>
+                    <div class="target-item"><i data-lucide="star"></i> First booking requests generated</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer glass-panel">
+        <h2>The app is the tool.</h2>
+        <p>The business is the execution.</p>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
